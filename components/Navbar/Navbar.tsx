@@ -43,23 +43,16 @@ export function Navbar() {
         <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 md:px-12">
           
           {/* LOGO SECTION */}
-          <Link href="/" className="relative z-[60] flex items-center gap-4 group">
-            <div className="relative h-12 w-12 sm:h-16 sm:w-16 transition-transform duration-500 group-hover:scale-105">
+          <Link href="/" className="relative z-[60] flex items-center group">
+            <div className="transition-transform duration-500 group-hover:scale-105">
               <Image 
                 src="/logo.png" 
                 alt="Muskan Beauty Parlour" 
-                fill
-                className="object-contain"
+                width={160}
+                height={160}
+                className="object-contain h-16 w-auto sm:h-20"
                 priority
               />
-            </div>
-            <div className="hidden flex-col justify-center sm:flex">
-              <span className="font-serif text-2xl tracking-wide text-primary leading-none transition-colors duration-300">
-                MUSKAN
-              </span>
-              <span className="font-sans text-[10px] tracking-[0.2em] text-white/80 leading-none mt-1 uppercase">
-                Beauty Parlour
-              </span>
             </div>
           </Link>
 

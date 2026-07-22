@@ -16,22 +16,15 @@ export function Footer() {
           
           {/* 1. Brand Section */}
           <div className="flex flex-col items-start">
-            <Link href="/" className="mb-6 flex items-center gap-3 group">
-              <div className="relative h-16 w-16 shrink-0 transition-transform duration-500 group-hover:scale-105">
+            <Link href="/" className="mb-6 flex items-center group">
+              <div className="transition-transform duration-500 group-hover:scale-105">
                 <Image 
                   src="/logo.png" 
                   alt="Muskan Beauty Parlour" 
-                  fill
-                  className="object-contain"
+                  width={160}
+                  height={160}
+                  className="object-contain h-20 w-auto"
                 />
-              </div>
-              <div className="flex flex-col justify-center">
-                <span className="font-serif text-2xl tracking-wide text-primary leading-none transition-colors group-hover:text-primary-hover">
-                  MUSKAN
-                </span>
-                <span className="font-sans text-[10px] font-light uppercase tracking-[0.3em] text-white/70 mt-1">
-                  Beauty Parlour
-                </span>
               </div>
             </Link>
             <p className="font-sans text-sm font-light leading-relaxed text-secondary-text mb-8 max-w-sm">
