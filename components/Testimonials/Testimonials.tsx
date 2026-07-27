@@ -28,9 +28,14 @@ export function Testimonials() {
 
       {/* Continuous Marquee Container */}
       <div 
-        className="relative z-10 flex w-full cursor-pointer overflow-hidden"
+        className="relative z-10 flex w-full cursor-pointer overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        role="region"
+        aria-label="Client Testimonials Slider"
+        tabIndex={0}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
+        onFocus={() => setIsHovered(true)}
+        onBlur={() => setIsHovered(false)}
       >
         {/* Left/Right Fade Masks so the cards don't cut off sharply at the screen edges */}
         <div className="pointer-events-none absolute bottom-0 left-0 top-0 z-20 w-16 bg-gradient-to-r from-background to-transparent md:w-32" />
@@ -52,6 +57,8 @@ export function Testimonials() {
           {infiniteTestimonials.map((testimonial, i) => (
             <div 
               key={i} 
+              role="group"
+              aria-label={`Testimonial from ${testimonial.name}`}
               className="group relative flex w-[350px] shrink-0 flex-col justify-between overflow-hidden rounded-3xl border border-white/5 bg-cards p-10 transition-all duration-500 hover:-translate-y-2 hover:border-primary/30 hover:bg-white/[0.03] hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)] md:w-[450px]"
             >
               {/* Elegant Background Quote Icon */}

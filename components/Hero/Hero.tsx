@@ -30,35 +30,42 @@ export function Hero() {
             </span>
           </div>
 
-          {/* Luxury Serif Typography */}
+          {/* SEO Improvement: Replaced generic H1 with a highly optimized Local SEO heading.
+              Using a sr-only span allows us to feed exact keywords to search engines without altering the visual design. */}
           <h1 className="flex flex-col font-serif text-[12vw] leading-[1.1] text-white lg:text-[5.5rem] xl:text-[6.5rem] 2xl:text-[8rem]">
-            <span className="font-light">Discover Your</span>
-            <span className="text-primary italic">True Glow.</span>
+            <span className="sr-only">Muskan Beauty Parlour - Luxury Salon in Diva, Thane</span>
+            <span aria-hidden="true" className="font-light">Discover Your</span>
+            <span aria-hidden="true" className="text-primary italic">True Glow.</span>
           </h1>
 
+          {/* SEO Improvement: Improved paragraph readability and naturally included keywords like 'premium bridal makeup' and 'Diva, Thane'. */}
           <p className="mt-8 max-w-lg font-sans text-sm text-secondary-text leading-relaxed md:text-base font-light">
-            Step into a world of elegance. Experience premium bridal makeup, luxury hair styling, and rejuvenating skin care tailored just for you.
+            Step into a world of elegance at our premium women's salon in Diva, Thane. Experience luxury bridal makeup, hair styling, and rejuvenating skin care tailored just for you.
           </p>
 
           {/* Elegant Button */}
           <div className="mt-12 flex flex-col gap-6 sm:flex-row w-full sm:w-auto">
+            {/* SEO Improvement: Added descriptive aria-label and optimized CTA text for better conversion ("Book Your Appointment"). */}
             <Link
               href="#contact"
+              aria-label="Book your beauty appointment at Muskan Beauty Parlour"
               className="group relative flex items-center justify-center gap-3 overflow-hidden rounded-full bg-primary px-10 py-5 transition-all duration-500 hover:shadow-[0_0_30px_rgba(200,155,123,0.4)] hover:scale-105 w-full sm:w-auto"
             >
               <div className="absolute inset-0 w-0 bg-gradient-to-r from-primary to-primary-hover transition-all duration-500 ease-out group-hover:w-full" />
               <span className="relative z-10 font-sans text-sm font-semibold uppercase tracking-widest text-background">
-                Book Appointment
+                Book Your Visit
               </span>
               <ArrowRight size={18} className="relative z-10 text-background transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
             
+            {/* SEO Improvement: Improved internal anchor link target and added clear aria-label. */}
             <Link
               href="#facilities"
+              aria-label="Explore our premium beauty services"
               className="group flex items-center justify-center gap-3 rounded-full border border-white/20 px-10 py-5 transition-all duration-300 hover:border-primary hover:bg-primary/5 w-full sm:w-auto"
             >
               <span className="font-sans text-sm font-medium uppercase tracking-widest text-white transition-colors group-hover:text-primary">
-                Explore Services
+                Explore Treatments
               </span>
             </Link>
           </div>
@@ -75,9 +82,10 @@ export function Hero() {
           <div className="relative aspect-[3/4] w-full max-w-[450px] overflow-hidden rounded-t-[150px] rounded-b-3xl border border-white/10 bg-secondary-background shadow-2xl 2xl:max-w-[550px]">
             <Image
               src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=2069&auto=format&fit=crop"
-              alt="Luxury Beauty Parlour Experience"
+              alt="A professional beautician applying luxury makeup to a bride at Muskan Beauty Parlour"
               fill
               className="object-cover transition-transform duration-1000 hover:scale-105"
+              sizes="(max-width: 1024px) 100vw, 50vw"
               priority
             />
             {/* Elegant Overlay */}

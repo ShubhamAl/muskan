@@ -62,6 +62,7 @@ export function Gallery() {
             <button 
               onClick={scrollPrev} 
               disabled={!canScrollPrev}
+              aria-label="Previous gallery images"
               className="flex h-14 w-14 items-center justify-center rounded-full border border-white/10 bg-cards text-white transition-all hover:border-primary hover:bg-primary hover:text-background hover:scale-105 disabled:opacity-30 disabled:hover:scale-100 disabled:hover:bg-cards disabled:hover:border-white/10 disabled:hover:text-white"
             >
               <ChevronLeft size={24} strokeWidth={1} />
@@ -69,6 +70,7 @@ export function Gallery() {
             <button 
               onClick={scrollNext} 
               disabled={!canScrollNext}
+              aria-label="Next gallery images"
               className="flex h-14 w-14 items-center justify-center rounded-full border border-white/10 bg-cards text-white transition-all hover:border-primary hover:bg-primary hover:text-background hover:scale-105 disabled:opacity-30 disabled:hover:scale-100 disabled:hover:bg-cards disabled:hover:border-white/10 disabled:hover:text-white"
             >
               <ChevronRight size={24} strokeWidth={1} />
@@ -84,12 +86,16 @@ export function Gallery() {
                 
                 {/* Elegant Image Card */}
                 <div 
+                  role="button"
+                  tabIndex={0}
+                  aria-label="Enlarge image"
                   onClick={() => setSelectedImage(image.src)}
-                  className="group relative h-[400px] 2xl:h-[500px] w-full cursor-crosshair overflow-hidden rounded-3xl bg-cards"
+                  onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setSelectedImage(image.src); }}
+                  className="group relative h-[400px] 2xl:h-[500px] w-full cursor-crosshair overflow-hidden rounded-3xl bg-cards focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <Image 
                     src={image.src} 
-                    alt={image.alt || "Gallery Image"}
+                    alt={image.alt || "Muskan Beauty Parlour premium service gallery"}
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -115,6 +121,9 @@ export function Gallery() {
       <AnimatePresence>
         {selectedImage && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Image Lightbox"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -124,6 +133,7 @@ export function Gallery() {
           >
             {/* Close Button */}
             <button 
+              aria-label="Close image modal"
               onClick={() => setSelectedImage(null)}
               className="absolute right-6 top-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-white/5 text-white transition-colors hover:bg-primary hover:text-background sm:right-12 sm:top-12"
             >
@@ -141,7 +151,7 @@ export function Gallery() {
             >
               <Image 
                 src={selectedImage}
-                alt="Enlarged view"
+                alt="Enlarged gallery image of Muskan Beauty Parlour"
                 fill
                 className="object-contain"
                 sizes="100vw"

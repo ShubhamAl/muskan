@@ -29,8 +29,8 @@ export function FAQ() {
           </p>
         </div>
 
-        {/* Accordion List */}
-        <div className="flex flex-col gap-4">
+        {/* Accordion List - SEO Improvement: Converted to a semantic <dl> (Description List) so AI search bots explicitly recognize the Question-Answer relationship. */}
+        <dl className="flex flex-col gap-4">
           {faqs.map((faq) => {
             const isOpen = openId === faq.id;
 
@@ -44,14 +44,18 @@ export function FAQ() {
                 }`}
               >
                 <button
+                  id={`faq-button-${faq.id}`}
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${faq.id}`}
                   onClick={() => toggleAccordion(faq.id)}
                   className="flex w-full items-center justify-between p-6 text-left focus:outline-none md:p-8"
                 >
-                  <span className={`font-serif text-2xl md:text-3xl transition-colors duration-300 pr-4 ${
+                  {/* SEO Improvement: The actual question is wrapped in <dt> (Definition Term) */}
+                  <dt className={`font-serif text-2xl md:text-3xl transition-colors duration-300 pr-4 ${
                     isOpen ? "text-primary" : "text-white"
                   }`}>
                     {faq.question}
-                  </span>
+                  </dt>
                   
                   {/* Elegant Icon Box */}
                   <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-500 ${
@@ -66,6 +70,9 @@ export function FAQ() {
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
+                      id={`faq-answer-${faq.id}`}
+                      role="region"
+                      aria-labelledby={`faq-button-${faq.id}`}
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
@@ -73,9 +80,10 @@ export function FAQ() {
                     >
                       <div className="p-6 md:p-8 pt-0 md:pt-0">
                         <div className="h-[1px] w-12 bg-primary/30 mb-6" />
-                        <p className="font-sans text-sm font-light leading-relaxed text-secondary-text">
+                        {/* SEO Improvement: The answer is wrapped in <dd> (Definition Description) */}
+                        <dd className="font-sans text-sm font-light leading-relaxed text-secondary-text m-0">
                           {faq.answer}
-                        </p>
+                        </dd>
                       </div>
                     </motion.div>
                   )}
@@ -83,7 +91,7 @@ export function FAQ() {
               </div>
             );
           })}
-        </div>
+        </dl>
       </div>
     </section>
   );

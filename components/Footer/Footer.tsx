@@ -1,5 +1,7 @@
-"use client";
-
+// SEO & Performance Optimization:
+// Removed "use client" directive because this component is completely static (no React hooks, no state, no framer-motion).
+// Converting this to a Server Component drastically reduces the JavaScript bundle size sent to the browser,
+// improving TTI (Time to Interactive) and overall Core Web Vitals.
 import { CONTACT_INFO, NAV_LINKS } from "@/lib/constants";
 import Link from "next/link";
 import Image from "next/image";
@@ -18,9 +20,11 @@ export function Footer() {
           <div className="flex flex-col items-start">
             <Link href="/" className="mb-6 flex items-center group">
               <div className="transition-transform duration-500 group-hover:scale-105">
+                {/* SEO Improvement: Added descriptive alt text for the footer logo. 
+                    (Note: Next.js applies loading="lazy" automatically when priority is false). */}
                 <Image 
                   src="/logo.png" 
-                  alt="Muskan Beauty Parlour" 
+                  alt="Muskan Beauty Parlour Official Logo" 
                   width={160}
                   height={160}
                   className="object-contain h-20 w-auto"
@@ -98,6 +102,7 @@ export function Footer() {
               {/* Elegant Input */}
               <input 
                 type="email" 
+                aria-label="Email Address for newsletter"
                 placeholder="Email Address" 
                 className="w-full bg-transparent border-b border-white/20 pb-3 pt-2 font-sans text-sm font-light text-white placeholder:text-white/30 focus:border-primary focus:outline-none transition-colors"
                 required

@@ -41,23 +41,30 @@ export function Location() {
             <span className="mb-4 inline-block font-sans text-xs uppercase tracking-[0.3em] text-primary">
               Visit Us
             </span>
+            {/* SEO Improvement: Added targeted local keyword for search engines in a visually hidden block. */}
             <h2 className="font-serif text-5xl text-white sm:text-6xl lg:text-7xl leading-tight">
-              <span className="font-light">Our</span> <span className="text-primary italic">Sanctuary</span>
+              <span className="sr-only">Visit Our Beauty Parlour in Diva, Thane - </span>
+              <span aria-hidden="true" className="font-light">Our</span> <span aria-hidden="true" className="text-primary italic">Sanctuary</span>
             </h2>
+            {/* SEO Improvement: Added natural inclusion of 'luxury beauty parlour' and location context for better search relevance. */}
             <p className="mt-6 max-w-2xl font-sans text-sm font-light text-secondary-text leading-relaxed mx-auto">
-              Step into a world of elegance and relaxation. We invite you to experience our luxury beauty parlor in person.
+              Step into a world of elegance and relaxation. We invite you to experience our luxury beauty parlour in Diva, Thane in person.
             </p>
           </motion.div>
         </div>
 
-        {/* Info Grid */}
+        {/* Info Grid - SEO Improvement: Wrapped in Microdata for BeautySalon so AI recognizes the entity context */}
         <motion.div 
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
           className="grid grid-cols-1 lg:grid-cols-3 gap-8"
+          itemScope 
+          itemType="https://schema.org/BeautySalon"
         >
+          {/* SEO Improvement: Hidden Name property for Microdata */}
+          <meta itemProp="name" content="Muskan Beauty Parlour" />
           {/* Location Card */}
           <motion.div variants={fadeUpVariant}>
             <div className="group flex h-full flex-col items-center justify-center rounded-3xl border border-white/5 bg-cards p-10 text-center transition-all duration-500 hover:-translate-y-2 hover:border-primary/30 hover:bg-white/[0.02]">
@@ -67,9 +74,15 @@ export function Location() {
               <h3 className="mb-3 font-serif text-2xl text-white">
                 Location
               </h3>
-              <p className="font-sans text-sm font-light leading-relaxed text-secondary-text">
-                {CONTACT_INFO.address}
-              </p>
+              {/* SEO Improvement: Added itemProp="address" and itemScope for PostalAddress. */}
+              <address 
+                itemProp="address" 
+                itemScope 
+                itemType="https://schema.org/PostalAddress" 
+                className="font-sans text-sm font-light leading-relaxed text-secondary-text not-italic"
+              >
+                <span itemProp="streetAddress">{CONTACT_INFO.address}</span>
+              </address>
             </div>
           </motion.div>
 
@@ -98,10 +111,11 @@ export function Location() {
               <h3 className="mb-3 font-serif text-2xl text-white">
                 Contact
               </h3>
-              <p className="font-sans text-sm font-light leading-relaxed text-secondary-text">
-                {CONTACT_INFO.phone}<br/>
-                {CONTACT_INFO.email}
-              </p>
+              {/* SEO Improvement: Added telephone and email itemProps. */}
+              <address className="font-sans text-sm font-light leading-relaxed text-secondary-text not-italic">
+                <a href={`tel:${CONTACT_INFO.phone}`} itemProp="telephone" className="hover:text-primary transition-colors" aria-label={`Call us at ${CONTACT_INFO.phone}`}>{CONTACT_INFO.phone}</a><br/>
+                <a href={`mailto:${CONTACT_INFO.email}`} itemProp="email" className="hover:text-primary transition-colors" aria-label={`Email us at ${CONTACT_INFO.email}`}>{CONTACT_INFO.email}</a>
+              </address>
             </div>
           </motion.div>
         </motion.div>

@@ -70,10 +70,12 @@ export function Contact() {
               <input 
                 {...register("name")}
                 id="name"
+                aria-invalid={!!errors.name}
+                aria-describedby={errors.name ? "name-error" : undefined}
                 className="w-full bg-transparent border-b border-white/10 pb-3 pt-1 font-sans text-sm font-light text-white placeholder:text-white/20 focus:border-primary focus:outline-none transition-colors"
                 placeholder="Jane Doe"
               />
-              {errors.name && <p className="absolute -bottom-5 font-sans text-[10px] text-red-400">{errors.name.message}</p>}
+              {errors.name && <p id="name-error" role="alert" className="absolute -bottom-5 font-sans text-[10px] text-red-400">{errors.name.message}</p>}
             </div>
 
             {/* Phone Input */}
@@ -84,10 +86,12 @@ export function Contact() {
               <input 
                 {...register("phone")}
                 id="phone"
+                aria-invalid={!!errors.phone}
+                aria-describedby={errors.phone ? "phone-error" : undefined}
                 className="w-full bg-transparent border-b border-white/10 pb-3 pt-1 font-sans text-sm font-light text-white placeholder:text-white/20 focus:border-primary focus:outline-none transition-colors"
                 placeholder="+1 (555) 000-0000"
               />
-              {errors.phone && <p className="absolute -bottom-5 font-sans text-[10px] text-red-400">{errors.phone.message}</p>}
+              {errors.phone && <p id="phone-error" role="alert" className="absolute -bottom-5 font-sans text-[10px] text-red-400">{errors.phone.message}</p>}
             </div>
           </div>
 
@@ -100,10 +104,12 @@ export function Contact() {
               {...register("email")}
               id="email"
               type="email"
+              aria-invalid={!!errors.email}
+              aria-describedby={errors.email ? "email-error" : undefined}
               className="w-full bg-transparent border-b border-white/10 pb-3 pt-1 font-sans text-sm font-light text-white placeholder:text-white/20 focus:border-primary focus:outline-none transition-colors"
               placeholder="jane@example.com"
             />
-            {errors.email && <p className="absolute -bottom-5 font-sans text-[10px] text-red-400">{errors.email.message}</p>}
+            {errors.email && <p id="email-error" role="alert" className="absolute -bottom-5 font-sans text-[10px] text-red-400">{errors.email.message}</p>}
           </div>
 
           {/* Message Input */}
@@ -115,10 +121,12 @@ export function Contact() {
               {...register("message")}
               id="message"
               rows={4}
+              aria-invalid={!!errors.message}
+              aria-describedby={errors.message ? "message-error" : undefined}
               className="w-full resize-none bg-transparent border-b border-white/10 pb-3 pt-1 font-sans text-sm font-light text-white placeholder:text-white/20 focus:border-primary focus:outline-none transition-colors"
               placeholder="Tell us about the services you're interested in..."
             />
-            {errors.message && <p className="absolute -bottom-5 font-sans text-[10px] text-red-400">{errors.message.message}</p>}
+            {errors.message && <p id="message-error" role="alert" className="absolute -bottom-5 font-sans text-[10px] text-red-400">{errors.message.message}</p>}
           </div>
 
           {/* Elegant Submit Button */}

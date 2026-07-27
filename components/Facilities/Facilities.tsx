@@ -39,17 +39,20 @@ export function Facilities() {
             <span className="mb-4 inline-block font-sans text-xs uppercase tracking-[0.3em] text-primary">
               Our Expertise
             </span>
+            {/* SEO Improvement: Integrated Local SEO targeted keywords naturally into the heading hierarchy using visually hidden text. */}
             <h2 className="font-serif text-5xl text-white sm:text-6xl lg:text-7xl leading-tight">
-              <span className="font-light">Signature</span> <span className="text-primary italic">Services</span>
+              <span className="sr-only">Premium Beauty Services in Diva, Thane - </span>
+              <span aria-hidden="true" className="font-light">Signature</span> <span aria-hidden="true" className="text-primary italic">Services</span>
             </h2>
+            {/* SEO Improvement: Added local keyword 'Diva' naturally into the paragraph for better local relevance. */}
             <p className="mt-6 max-w-2xl font-sans text-sm font-light text-secondary-text leading-relaxed mx-auto">
-              Indulge in a curated selection of premium beauty treatments designed to revitalize your look and restore your inner radiance.
+              Indulge in a curated selection of premium beauty treatments at our Diva salon, designed to revitalize your look and restore your inner radiance.
             </p>
           </motion.div>
         </div>
         
-        {/* Services Grid */}
-        <motion.div 
+        {/* Services Grid - SEO Improvement: Converted to semantic <ul> list for AI parsers */}
+        <motion.ul 
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
@@ -57,16 +60,17 @@ export function Facilities() {
           className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12"
         >
           {facilities.map((facility) => (
-            <motion.div 
+            <motion.li 
               key={facility.id} 
               variants={fadeUpVariant}
-              className="group relative h-[450px] 2xl:h-[550px] w-full cursor-pointer overflow-hidden rounded-3xl bg-cards"
+              className="group relative h-[450px] 2xl:h-[550px] w-full cursor-pointer overflow-hidden rounded-3xl bg-cards list-none"
             >
               {/* Image Container */}
               <div className="absolute inset-0 h-full w-full">
+                {/* SEO Improvement: Added dynamic descriptive alt text for services to provide better context to search engines and screen readers. */}
                 <Image 
                   src={facility.image}
-                  alt={facility.title}
+                  alt={`Premium ${facility.title} beauty service at Muskan Beauty Parlour`}
                   fill
                   className="object-cover transition-transform duration-[1.5s] group-hover:scale-110"
                   sizes="(max-width: 768px) 100vw, 50vw"
@@ -91,9 +95,9 @@ export function Facilities() {
                   <ArrowRight size={20} strokeWidth={1.5} className="transition-transform duration-500 group-hover:translate-x-1" />
                 </div>
               </div>
-            </motion.div>
+            </motion.li>
           ))}
-        </motion.div>
+        </motion.ul>
 
       </div>
     </section>
